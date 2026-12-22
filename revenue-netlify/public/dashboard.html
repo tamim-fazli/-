@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد جامع گزارش‌دهی عواید</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<div class="header">
+  <div><strong>کاربر فعال:</strong> <span id="who"></span> | <strong>موقعیت:</strong> <span id="where"></span></div>
+  <button type="button" id="logout" class="logout">خروج</button>
+</div>
+<div class="container">
+  <div id="msg" class="alert hidden"></div>
+  <div id="err" class="error hidden"></div>
+
+  <div id="user-panel" class="hidden">
+    <div class="card">
+      <h3>ثبت و بروزرسانی عواید بر اساس کود تصنیف</h3>
+      <form id="save-revenue" class="grid-form">
+        <div class="wide"><label for="code_select">انتخاب کود تصنیف:</label>
+          <select name="code_id" id="code_select" required><option value="">-- لطفاً کود تصنیف را انتخاب کنید --</option></select></div>
+        <div class="wide"><label for="code_desc">تشریح کود تصنیف (خودکار):</label><input id="code_desc" readonly></div>
+        <div><label for="code_cat">بخش عواید:</label><input id="code_cat" readonly></div>
+        <div><label for="forecast">پیش‌بینی سالانه (شروع سال):</label><input type="number" step="0.01" name="forecast_amount" id="forecast" value="0"></div>
+        <div><label for="q1">عواید ربع اول:</label><input type="number" step="0.01" name="q1_amount" id="q1" value="0"></div>
+        <div><label for="q2">عواید ربع دوم:</label><input type="number" step="0.01" name="q2_amount" id="q2" value="0"></div>
+        <div><label for="q3">عواید ربع سوم:</label><input type="number" step="0.01" name="q3_amount" id="q3" value="0"></div>
+        <div><label for="q4">عواید ربع چهارم:</label><input type="number" step="0.01" name="q4_amount" id="q4" value="0"></div>
+        <div><button type="submit">ذخیره در دیتابیس مرکزی</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden">
+    <div class="card">
+      <h3>افزودن کاربر و موقعیت جدید (علاوه بر ۲۷۷ موقعیت موجود)</h3>
+      <form id="add-user" class="grid-form">
+        <div><label for="new_location">نام موقعیت:</label><input name="new_location" id="new_location" required></div>
+        <div><label for="new_fullname">نام کامل مسئول:</label><input name="new_fullname" id="new_fullname" required></div>
+        <div><label for="new_username">نام کاربری (Username):</label><input name="new_username" id="new_username" required></div>
+        <div><label for="new_password">رمز عبور (حداقل ۸ حرف):</label><input name="new_password" id="new_password" required minlength="8" autocomplete="off"></div>
+        <div><button type="submit">ایجاد یوزر جدید</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>رمز عبور موقعیت‌ها</h3>
+      <p>برای موقعیت‌هایی که هنوز رمز ندارند، رمز تصادفی ساخته و در یک فایل CSV دانلود می‌شود. این رمزها دوباره نمایش داده نمی‌شوند.</p>
+      <button type="button" id="generate" class="btn-blue">ساخت رمزها</button>
+    </div>
+    <div class="card hidden" id="edit-card">
+      <h3>ویرایش موقعیت انتخاب‌شده</h3>
+      <form id="update-location" class="grid-form">
+        <input type="hidden" name="edit_user_id" id="edit_user_id">
+        <div><label for="edit_location_name">نام موقعیت:</label><input name="edit_location_name" id="edit_location_name" required></div>
+        <div><label for="edit_full_name">نام کامل مسئول:</label><input name="edit_full_name" id="edit_full_name" required></div>
+        <div><label for="edit_password">رمز جدید (اختیاری):</label><input name="edit_password" id="edit_password" minlength="8" autocomplete="off"></div>
+        <div><button type="submit">ذخیره تغییرات</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h3 id="report-title"></h3>
+    <label id="filter-wrap" class="hidden">نمایش گزارش: <select id="filter_user"></select></label>
+    <button type="button" id="export" class="btn-blue">خروجی اکسل (Excel)</button>
+  </div>
+  <div class="table-wrap">
+    <table id="report"><thead><tr><th>شماره</th><th>کود تصنیف</th><th>تشریح کود تصنیف</th><th>نوعیت</th><th>پیش‌بینی سالانه</th><th>ربع اول</th><th>ربع دوم</th><th>ربع سوم</th><th>ربع چهارم</th><th>مجموعه چهار ربع</th><th>فیصدی تحصیل‌شده</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+</body>
+</html>

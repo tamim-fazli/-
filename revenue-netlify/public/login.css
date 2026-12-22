@@ -1,0 +1,10 @@
+
+        body { font-family: Tahoma, Arial, sans-serif; background: #eef2f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: #ffffff; padding: 32px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); width: 360px; border-top: 5px solid #1e3a8a; }
+        h2 { text-align: center; color: #1e3a8a; margin-bottom: 22px; font-size: 18px; }
+        label { display: block; margin-bottom: 6px; color: #334155; font-size: 13px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 11px; background: #1e3a8a; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; }
+        button:hover { background: #1d4ed8; }
+        .error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 5px; text-align: center; font-size: 13px; margin-bottom: 15px; }
+    
